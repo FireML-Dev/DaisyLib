@@ -19,7 +19,7 @@ public class MoneyRewardType extends RewardType {
     public void give(@NonNull Player player, @NonNull String value, @Nullable Location location) {
         Double amount = CommonUtils.getDouble(value);
         if (amount == null || amount < 0) {
-            DaisyLib.get().getLogging().warn("Invalid number for RewardType " + getIdentifier() + ": " + value);
+            DaisyLib.get().getLogging().warn("Invalid number for RewardType " + getKey() + ": " + value);
             return;
         }
         Economy economy = VaultWrapper.get().getEconomyOrNull();
@@ -30,7 +30,7 @@ public class MoneyRewardType extends RewardType {
     }
 
     @Override
-    public @NonNull String getIdentifier() {
+    public @NonNull String getKey() {
         return "Money";
     }
 

@@ -22,7 +22,7 @@ public class PermissionRewardType extends RewardType {
     }
 
     @Override
-    public @NonNull String getIdentifier() {
+    public @NonNull String getKey() {
         return "Permission";
     }
 

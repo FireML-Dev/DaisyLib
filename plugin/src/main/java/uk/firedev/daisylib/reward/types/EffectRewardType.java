@@ -18,14 +18,14 @@ public class EffectRewardType extends RewardType {
     public void give(@NonNull Player player, @NonNull String value, @Nullable Location location) {
         PotionEffect effect = PotionEffectSerializer.get().deserialize(value);
         if (effect == null) {
-            DaisyLib.get().getLogging().warn("Invalid effect for RewardType " + getIdentifier() + ": " + value);
+            DaisyLib.get().getLogging().warn("Invalid effect for RewardType " + getKey() + ": " + value);
             return;
         }
         Scheduling.runTask(player, () -> player.addPotionEffect(effect));
     }
 
     @Override
-    public @NonNull String getIdentifier() {
+    public @NonNull String getKey() {
         return "Effect";
     }
 

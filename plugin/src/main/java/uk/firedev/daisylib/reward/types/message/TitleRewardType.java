@@ -11,7 +11,7 @@ public class TitleRewardType extends MessageRewardBase {
     }
 
     @Override
-    public @NonNull String getIdentifier() {
+    public @NonNull String getKey() {
         return "Title";
     }
 

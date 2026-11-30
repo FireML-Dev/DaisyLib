@@ -15,13 +15,6 @@ public abstract class RewardType extends RegistryItem {
 
     public abstract void give(Player player, String value, @Nullable Location location);
 
-    public abstract String getIdentifier();
-
-    @Override
-    public String getKey() {
-        return getIdentifier();
-    }
-
     public abstract String getAuthor();
 
     public abstract Plugin getPlugin();
@@ -34,12 +27,12 @@ public abstract class RewardType extends RegistryItem {
         if (!(obj instanceof RewardType type)) {
             return false;
         }
-        return getIdentifier().equals(type.getIdentifier());
+        return getKey().equals(type.getKey());
     }
 
     @Override
     public int hashCode() {
-        return getIdentifier().hashCode();
+        return getKey().hashCode();
     }
 
 }

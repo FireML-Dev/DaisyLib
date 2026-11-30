@@ -21,7 +21,7 @@ public class SoundRewardType extends RewardType {
     }
 
     @Override
-    public @NonNull String getIdentifier() {
+    public @NonNull String getKey() {
         return "Sound";
     }
 

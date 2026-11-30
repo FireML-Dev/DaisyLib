@@ -6,7 +6,7 @@ import uk.firedev.daisylib.messages.message.MessageType;
 public class MessageRewardType extends MessageRewardBase {
 
     @Override
-    public @NonNull String getIdentifier() {
+    public @NonNull String getKey() {
         return "Message";
     }
 

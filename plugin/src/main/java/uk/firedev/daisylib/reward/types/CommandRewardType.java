@@ -33,7 +33,7 @@ public class CommandRewardType extends RewardType {
     }
 
     @Override
-    public @NonNull String getIdentifier() {
+    public @NonNull String getKey() {
         return "Command";
     }
 

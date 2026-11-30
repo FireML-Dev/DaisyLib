@@ -1,6 +1,5 @@
 package uk.firedev.daisylib.reward.types;
 
-import net.md_5.bungee.api.chat.hover.content.ItemSerializer;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -20,7 +19,7 @@ public class ItemRewardType extends RewardType {
         String[] parsedItem = value.split(",");
         ItemType itemType = CommonUtils.getItemType(parsedItem[0]);
         if (itemType == null) {
-            DaisyLib.get().getLogging().warn("Invalid item specified for RewardType " + getIdentifier() + ": " + parsedItem[0]);
+            DaisyLib.get().getLogging().warn("Invalid item specified for RewardType " + getKey() + ": " + parsedItem[0]);
             return;
         }
         int quantity = 1;
@@ -28,7 +27,7 @@ public class ItemRewardType extends RewardType {
             try {
                 quantity = Integer.parseInt(parsedItem[1]);
             } catch (NumberFormatException ex) {
-                DaisyLib.get().getLogging().warn("Invalid quantity specified for RewardType " + getIdentifier() + ": " + parsedItem[1]);
+                DaisyLib.get().getLogging().warn("Invalid quantity specified for RewardType " + getKey() + ": " + parsedItem[1]);
                 return;
             }
         }
@@ -39,7 +38,7 @@ public class ItemRewardType extends RewardType {
     }
 
     @Override
-    public @NonNull String getIdentifier() {
+    public @NonNull String getKey() {
         return "Item";
     }
 

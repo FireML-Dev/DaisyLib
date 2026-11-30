@@ -11,7 +11,7 @@ public class ActionBarRewardType extends MessageRewardBase {
     }
 
     @Override
-    public @NonNull String getIdentifier() {
+    public @NonNull String getKey() {
         return "ActionBar";
     }
 

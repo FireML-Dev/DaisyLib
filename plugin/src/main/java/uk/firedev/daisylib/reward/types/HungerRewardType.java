@@ -17,14 +17,14 @@ public class HungerRewardType extends RewardType {
         try {
             rewardHunger = Integer.parseInt(value);
         } catch (NumberFormatException ex) {
-            DaisyLib.get().getLogging().warn("Invalid number specified for RewardType " + getIdentifier() + ": " + value);
+            DaisyLib.get().getLogging().warn("Invalid number specified for RewardType " + getKey() + ": " + value);
             return;
         }
         player.setFoodLevel(player.getFoodLevel() + rewardHunger);
     }
 
     @Override
-    public @NonNull String getIdentifier() {
+    public @NonNull String getKey() {
         return "Hunger";
     }
 

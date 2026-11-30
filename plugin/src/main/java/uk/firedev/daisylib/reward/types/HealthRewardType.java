@@ -19,7 +19,7 @@ public class HealthRewardType extends RewardType {
         try {
             rewardHealth = Double.parseDouble(value);
         } catch (NumberFormatException ex) {
-            DaisyLib.get().getLogging().warn("Invalid number for RewardType " + getIdentifier() + ": " + value);
+            DaisyLib.get().getLogging().warn("Invalid number for RewardType " + getKey() + ": " + value);
             return;
         }
         AttributeInstance attribute = player.getAttribute(Attribute.MAX_HEALTH);
@@ -40,7 +40,7 @@ public class HealthRewardType extends RewardType {
     }
 
     @Override
-    public @NonNull String getIdentifier() {
+    public @NonNull String getKey() {
         return "Health";
     }
 
