@@ -18,7 +18,6 @@ import java.util.TreeMap;
 import java.util.stream.Stream;
 
 @NullMarked
-@ApiStatus.Internal
 public class Registry<T extends RegistryItem> implements Iterable<T> {
 
     public static Registry<RewardType> REWARD_TYPE = new Registry<>();
