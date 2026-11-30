@@ -2,6 +2,7 @@ package uk.firedev.daisylib.config;
 
 import org.bukkit.plugin.Plugin;
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 import java.io.File;
 
@@ -20,7 +21,7 @@ public class StaticConfig extends ConfigBase {
         super(fileName, null, plugin);
     }
 
-    public StaticConfig(@NonNull String fileName, @NonNull String resourceName, @NonNull Plugin plugin) {
+    public StaticConfig(@NonNull String fileName, @Nullable String resourceName, @NonNull Plugin plugin) {
         super(fileName, resourceName, plugin);
     }
 
