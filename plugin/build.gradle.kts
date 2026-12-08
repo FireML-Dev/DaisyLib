@@ -9,7 +9,7 @@ plugins {
 dependencies {
     compileOnly(libs.paper.api) {
         version {
-            strictly("26.3.build.+")
+            strictly("26.4.build.+")
         }
     }
     compileOnly(libs.placeholderapi)
