@@ -52,6 +52,8 @@ public class DaisyLibPlugin extends JavaPlugin {
 
     @Override
     public void onEnable() {
+        DaisyLib.Settings.ENABLE_MOVE_EVENTS = () -> true;
+        DaisyLib.Settings.ENABLE_BRUSH_EVENT = () -> true;
         DaisyLib.get().init(this);
         loadRegistries();
         loadRecipeChoices();
