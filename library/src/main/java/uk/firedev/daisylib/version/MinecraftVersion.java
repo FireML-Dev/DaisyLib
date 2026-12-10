@@ -20,7 +20,8 @@ public enum MinecraftVersion {
     V26_1_2("26.1.2", 261, 2),
     V26_2("26.2", 262, 0),
     V26_3("26.3", 263, 0),
-    V26_4("26.4", 264, 0);
+    V26_4("26.4", 264, 0),
+    V26_4_1("26.4.1", 264, 1);
 
     private static final MinecraftVersion CURRENT = getVersionOrThrow(Bukkit.getMinecraftVersion());
 
