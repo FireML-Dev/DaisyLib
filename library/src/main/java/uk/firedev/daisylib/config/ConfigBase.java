@@ -6,10 +6,9 @@ import org.bukkit.plugin.Plugin;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import uk.firedev.daisylib.DaisyLib;
+import uk.firedev.daisylib.config.wrapper.PaperConfigWrapper;
 import uk.firedev.daisylib.logging.Logging;
-import uk.firedev.daisylib.messages.config.PaperConfigReader;
 import uk.firedev.daisylib.messages.message.Message;
-import uk.firedev.daisylib.utils.CommonUtils;
 import uk.firedev.daisylib.utils.FileUtils;
 
 import java.io.File;
@@ -19,27 +18,25 @@ import java.io.InputStreamReader;
 import java.util.Optional;
 
 @NullMarked
-public abstract class ConfigBase {
-
-    protected final PaperConfigReader reader;
-    protected final PaperConfigReader defaultsReader;
+public abstract class ConfigBase extends PaperConfigWrapper {
 
     protected final Logging logging;
     protected final boolean preventIO;
     protected final @Nullable String resourceName;
     protected final Plugin plugin;
 
-    protected final YamlConfiguration config = new YamlConfiguration();
     protected final YamlConfiguration defaultConfig = new YamlConfiguration();
+    protected final PaperConfigWrapper defaultsWrapper;
+
     protected @Nullable File file = null;
 
     public ConfigBase(File file, @Nullable String resourceName, Plugin plugin) {
+        super(file, new YamlConfiguration());
+        this.defaultsWrapper = new PaperConfigWrapper(null, defaultConfig);
         this.preventIO = false;
         this.resourceName = resourceName;
         this.plugin = plugin;
         this.logging = Logging.logging(plugin);
-        this.reader = new PaperConfigReader(config);
-        this.defaultsReader = new PaperConfigReader(defaultConfig);
         reload(file);
         update();
     }
@@ -53,12 +50,12 @@ public abstract class ConfigBase {
     }
 
     protected ConfigBase() {
+        super(null, new YamlConfiguration());
+        this.defaultsWrapper = new PaperConfigWrapper(null, defaultConfig);
         this.preventIO = true;
         this.resourceName = null;
         this.plugin = DaisyLib.get().getPlugin();
         this.logging = Logging.logging(plugin);
-        this.reader = new PaperConfigReader(config);
-        this.defaultsReader = new PaperConfigReader(defaultConfig);
     }
 
     /**
@@ -132,13 +129,9 @@ public abstract class ConfigBase {
      */
     public abstract void update();
 
+    @Override
     public Message<?, ?> getMessage(String path) {
         return getMessage(path, "<red>Unknown Message: <yellow>" + path);
-    }
-
-    public Message<?, ?> getMessage(String path, Object def) {
-        Message<?, ?> message = Message.message(reader, path);
-        return message == null ? Message.message(def) : message;
     }
 
     public @Nullable String getFileName() {
@@ -147,18 +140,6 @@ public abstract class ConfigBase {
 
     public String getFileName(String def) {
         return Optional.ofNullable(file).map(File::getName).orElse(def);
-    }
-
-    // Config Methods
-
-    public void remove(String path) {
-        getConfig().set(path, null);
-    }
-
-    public @Nullable Integer getInteger(String path, @Nullable Integer def) {
-        Object value = getConfig().get(path);
-        Integer parsed = CommonUtils.getInt(String.valueOf(value));
-        return parsed == null ? def: parsed;
     }
 
     // Private Methods

@@ -11,8 +11,8 @@ import org.bukkit.OfflinePlayer;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import uk.firedev.daisylib.config.serializer.SoundSerializer;
+import uk.firedev.daisylib.config.wrapper.ConfigWrapper;
 import uk.firedev.daisylib.messages.ObjectProcessor;
-import uk.firedev.daisylib.messages.config.ConfigReader;
 import uk.firedev.daisylib.messages.replacer.Replacer;
 import uk.firedev.daisylib.utils.CommonUtils;
 import uk.firedev.daisylib.utils.MessageUtils;
@@ -68,16 +68,11 @@ public abstract class Message<C, S> {
 
     // Ambiguous Messages - Could be single or list.
 
-    public static @Nullable Message<?, ?> message(@NonNull ConfigReader<?> loader, @NonNull String path) {
+    public static @Nullable Message<?, ?> message(@NonNull ConfigWrapper<?> loader, @NonNull String path) {
         return getFromConfig(loader, path);
     }
 
-    public static @NonNull Message<?, ?> message(@NonNull ConfigReader<?> loader, @NonNull String path, @NonNull String def) {
-        Message<?, ?> message = getFromConfig(loader, path);
-        return message == null ? message(def) : message;
-    }
-
-    public static @NonNull Message<?, ?> message(@NonNull ConfigReader<?> loader, @NonNull String path, @NonNull Component def) {
+    public static @NonNull Message<?, ?> message(@NonNull ConfigWrapper<?> loader, @NonNull String path, @NonNull Object def) {
         Message<?, ?> message = getFromConfig(loader, path);
         return message == null ? message(def) : message;
     }
@@ -281,8 +276,8 @@ public abstract class Message<C, S> {
 
     // Constructor Utils
 
-    private static @Nullable Message<?, ?> getFromConfig(@NonNull ConfigReader<?> loader, @NonNull String path) {
-        ConfigReader<?> section = loader.getSection(path);
+    private static @Nullable Message<?, ?> getFromConfig(@NonNull ConfigWrapper<?> loader, @NonNull String path) {
+        ConfigWrapper<?> section = loader.getSection(path);
         if (section == null) {
             return fromObject(loader.getObject(path));
         }
