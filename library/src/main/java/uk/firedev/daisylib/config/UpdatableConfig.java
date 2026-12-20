@@ -88,7 +88,7 @@ public abstract class UpdatableConfig extends ConfigBase {
     }
 
     private void copyDefaults() {
-        if (resourceName == null) {
+        if (resourceName == null || file == null) {
             return;
         }
         try {
@@ -100,7 +100,7 @@ public abstract class UpdatableConfig extends ConfigBase {
                 logging.debug("Key " + key + " did not exist in file. Copying.");
                 this.config.set(key, defaultConfig.get(key));
             }
-            this.config.save(this.file);
+            this.yamlConfig.save(this.file);
         } catch (IOException exception) {
             logging.error("Failed to copy default values to " + file.getName());
         }

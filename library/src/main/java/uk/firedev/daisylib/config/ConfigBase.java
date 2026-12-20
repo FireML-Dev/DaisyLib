@@ -25,6 +25,7 @@ public abstract class ConfigBase extends PaperConfigWrapper {
     protected final @Nullable String resourceName;
     protected final Plugin plugin;
 
+    protected final YamlConfiguration yamlConfig;
     protected final YamlConfiguration defaultConfig = new YamlConfiguration();
     protected final PaperConfigWrapper defaultsWrapper;
 
@@ -32,6 +33,7 @@ public abstract class ConfigBase extends PaperConfigWrapper {
 
     public ConfigBase(File file, @Nullable String resourceName, Plugin plugin) {
         super(file, new YamlConfiguration());
+        this.yamlConfig = (YamlConfiguration) config;
         this.defaultsWrapper = new PaperConfigWrapper(null, defaultConfig);
         this.preventIO = false;
         this.resourceName = resourceName;
@@ -51,6 +53,7 @@ public abstract class ConfigBase extends PaperConfigWrapper {
 
     protected ConfigBase() {
         super(null, new YamlConfiguration());
+        this.yamlConfig = (YamlConfiguration) config;
         this.defaultsWrapper = new PaperConfigWrapper(null, defaultConfig);
         this.preventIO = true;
         this.resourceName = null;
@@ -76,7 +79,7 @@ public abstract class ConfigBase extends PaperConfigWrapper {
         }
         FileUtils.loadFile(configFile, resourceName, plugin);
         try {
-            this.config.load(configFile);
+            this.yamlConfig.load(configFile);
             this.file = configFile;
         } catch (IOException | InvalidConfigurationException exception) {
             logging.warn("Failed to load file " + configFile, exception);
@@ -104,7 +107,7 @@ public abstract class ConfigBase extends PaperConfigWrapper {
     }
 
     public final YamlConfiguration getConfig() {
-        return this.config;
+        return this.yamlConfig;
     }
 
     public final @Nullable File getFile() { return this.file; }
