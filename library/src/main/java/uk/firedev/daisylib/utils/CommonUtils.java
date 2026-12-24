@@ -9,6 +9,7 @@ import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Registry;
 import org.bukkit.block.Block;
+import org.bukkit.block.BlockFace;
 import org.bukkit.block.BlockType;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.enchantments.Enchantment;
@@ -17,12 +18,14 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.ItemType;
+import org.bukkit.util.Vector;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -453,6 +456,39 @@ public class CommonUtils {
         }
         removalSlots.forEach(slot -> inventory.setItem(slot, null));
         return true;
+    }
+
+    public static List<Block> getBlocksInRadius(Block center, BlockFace face, int radius, boolean includeCenter) {
+        return getBlocksInRadius(center, face, radius, includeCenter, block -> true);
+    }
+
+    // A clanker was used for the loops.
+    public static List<Block> getBlocksInRadius(Block center, BlockFace face, int radius, boolean includeCenter, Predicate<Block> filter) {
+        if (radius < 0 || !face.isCartesian()) {
+            return List.of();
+        }
+        List<Block> blocks = new ArrayList<>();
+        int dx = face.getModX();
+        int dy = face.getModY();
+        for (int a = -radius; a <= radius; a++) {
+            for (int b = -radius; b <= radius; b++) {
+                Block block;
+                if (dx != 0) {
+                    block = center.getRelative(0, a, b);
+                } else if (dy != 0) {
+                    block = center.getRelative(a, 0, b);
+                } else {
+                    block = center.getRelative(a, b, 0);
+                }
+                if (!includeCenter && block.equals(center)) {
+                    continue;
+                }
+                if (filter.test(block)) {
+                    blocks.add(block);
+                }
+            }
+        }
+        return blocks;
     }
 
 }
