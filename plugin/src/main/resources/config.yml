@@ -1,0 +1,5 @@
+# Enables a basic economy for testing. Every player has infinite money.
+enable-test-economy: false
+
+# Do not touch.
+version: 1

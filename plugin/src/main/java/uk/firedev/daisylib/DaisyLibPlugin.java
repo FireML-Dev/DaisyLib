@@ -1,9 +1,15 @@
 package uk.firedev.daisylib;
 
+import io.papermc.paper.command.brigadier.Commands;
+import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
+import org.bukkit.plugin.ServicePriority;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.jspecify.annotations.NonNull;
 import uk.firedev.daisylib.item.types.DenizenCustomItem;
 import uk.firedev.daisylib.item.types.NexoCustomItem;
+import uk.firedev.daisylib.plugin.MainCommand;
+import uk.firedev.daisylib.plugin.MainConfig;
+import uk.firedev.daisylib.plugin.TestingEconomy;
 import uk.firedev.daisylib.recipe.RecipeUtil;
 import uk.firedev.daisylib.recipe.choice.CustomItemChoiceWrapper;
 import uk.firedev.daisylib.registry.Registry;
@@ -48,7 +54,9 @@ public class DaisyLibPlugin extends JavaPlugin {
     }
 
     @Override
-    public void onLoad() {}
+    public void onLoad() {
+        registerCommands();
+    }
 
     @Override
     public void onEnable() {
@@ -57,6 +65,15 @@ public class DaisyLibPlugin extends JavaPlugin {
         DaisyLib.get().init(this);
         loadRegistries();
         loadRecipeChoices();
+
+        if (MainConfig.get().isEnableTestingEconomy()) {
+            new TestingEconomy().register(this, ServicePriority.Highest);
+            DaisyLib.get().getLogging().info("Registered Testing Economy.");
+        }
+    }
+
+    public void reload() {
+        MainConfig.get().reload();
     }
 
     @Override
@@ -96,6 +113,13 @@ public class DaisyLibPlugin extends JavaPlugin {
             new DenizenCustomItem(),
             new NexoCustomItem()
         );
+    }
+
+    private void registerCommands() {
+        getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> {
+            Commands commands = event.registrar();
+            commands.register(MainCommand.get());
+        });
     }
 
 }
